@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أساليب التقويم المختلفة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a2e2b;--bg2:#0f3d39;--card:#0c3a36;--line:#2f6a61;--gold:#e3933d;--gold2:#f3b96a;--ink:#eef6f4;--dim:#b3cec9}
+body{font-family:'Tajawal',Tahoma,Arial,sans-serif;color:#eef6f4;font-size:32px}
+section{padding:128px;background:linear-gradient(160deg,#0a2e2b,#0f3d39 55%,#0a2e2b);color:#eef6f4}
+h1,h2,h3{font-family:'Amiri','Tajawal',Georgia,serif;color:#ffffff}
+h1{font-size:140px;font-weight:700;line-height:1.25}
+h2{font-size:88px;font-weight:700;line-height:1.25}
+h3{font-size:46px;font-weight:700;line-height:1.35}
+.center h2{font-size:104px}
+.kicker{font-size:32px;font-weight:700;color:#f3b96a;margin-bottom:22px}
+.sub{font-size:40px;line-height:1.7;color:#b3cec9;width:980px}
+.rule{width:130px;height:6px;border-radius:6px;background:#e3933d;margin-top:40px}
+.meta{font-size:32px;color:#b3cec9;margin-top:56px}
+.meta b{color:#ffffff}
+.split{display:flex;flex-direction:row;align-items:center;gap:90px;height:824px}
+.col{flex:1}
+.frame{position:relative;width:520px;height:700px;border-radius:48px;border:2px solid #7a5a2e;background:#0f4a43;display:flex;align-items:center;justify-content:center}
+.tag{position:absolute;top:34px;right:34px;background:#e3933d;color:#0a2e2b;font-size:32px;font-weight:700;padding:6px 26px;border-radius:14px}
+.items{display:flex;flex-direction:column;gap:28px;margin-top:44px}
+.item{border-right:5px solid #e3933d;padding-right:30px}
+.item p{font-size:34px;line-height:1.7;color:#eef6f4}
+.item b{color:#f3b96a;font-weight:700}
+.thumbs{position:absolute;right:128px;bottom:40px;display:flex;flex-direction:row;gap:20px}
+.thumb{width:72px;height:72px;border-radius:20px;border:2px solid #2f6a61;background:#0c3a36;display:flex;align-items:center;justify-content:center}
+.thumb.on{border-color:#e3933d;background:#1c5a52}
+.thumb x-icon{width:40px;height:40px;color:#b3cec9}
+.thumb.on x-icon{color:#f3b96a}
+.cards{display:flex;flex-direction:row;flex-wrap:wrap;gap:36px;margin-top:56px}
+.card{box-sizing:border-box;background:#0c3a36;border:2px solid #2f6a61;border-radius:32px;padding:36px 44px;width:814px}
+.card3{box-sizing:border-box;background:#0c3a36;border:2px solid #2f6a61;border-radius:32px;padding:40px 40px;width:530px}
+.card h3,.card3 h3{color:#ffffff;margin-bottom:14px}
+.card p,.card3 p{font-size:34px;line-height:1.7;color:#b3cec9}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:824px}
+.center .sub{width:1300px;text-align:center}
+.center .rule{margin-top:48px}
+.q{font-family:'Amiri','Tajawal',Georgia,serif;font-size:72px;font-weight:700;line-height:1.7;color:#ffffff;width:1400px;text-align:center}
+.mark{font-family:Georgia,serif;font-size:220px;color:#e3933d;line-height:0.8;margin-bottom:24px}
+.tbl{font-size:32px;color:#eef6f4;width:1664px;margin-top:48px}
+.rise{animation:rise .8s ease both;animation-delay:calc(var(--i,0)*150ms)}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:translateY(0)}}
+.glow{animation:glow 1s ease both;animation-delay:calc(var(--i,0)*150ms)}
+@keyframes glow{from{opacity:0;filter:blur(14px);transform:scale(0.92)}to{opacity:1;filter:blur(0px);transform:scale(1)}}
+
+html,body{margin:0;height:100%;background:#071f1d;overflow:hidden}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s linear .8s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .8s ease,visibility 0s}
+.slide:not(.on) *{animation:none!important}
+.num{font-family:Tajawal,sans-serif;font-size:34px;font-weight:700;color:#b3cec9}
+.thumb.on .num{color:#f3b96a}
+.thumb{display:flex;align-items:center;justify-content:center}
+#ui{position:fixed;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:12px;z-index:9;direction:ltr}
+#ui button{background:rgba(255,255,255,.08);border:1px solid rgba(243,185,106,.4);color:#f3b96a;font:700 20px Tajawal,sans-serif;border-radius:999px;padding:8px 22px;cursor:pointer}
+#bar{position:fixed;top:0;right:0;height:4px;background:#e3933d;width:0;transition:width .5s;z-index:9}
+</style></head><body>
+<div id="bar"></div>
+<div id="stage">
+<section class="slide" id="cover" dir="rtl" data-transition="fade">
+<div class="split">
+<div class="col">
+<p class="kicker rise" style="--i:0">تقرير الورشة التدريبية</p>
+<h1 class="glow" style="--i:1">أساليب التقويم المختلفة</h1>
+<p class="sub rise" style="--i:3">من قياس الحفظ إلى تقييم الفهم العميق وتطبيق المهارات</p>
+<div class="rule rise" style="--i:4"></div>
+<p class="meta rise" style="--i:5">تقديم: <b>ماجدة الناصري</b> · ورشة تدريبية</p>
+</div>
+<div class="frame glow" style="--i:2">
+<div class="tag">ورشة</div>
+<svg width="470" height="588" viewBox="0 0 400 500" aria-label="هدف دائري وسهم يصيب المركز" fill="none" stroke="#f3b96a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="200" cy="250" r="150"/><circle cx="200" cy="250" r="105" stroke="#e3933d"/><circle cx="200" cy="250" r="60"/><circle cx="200" cy="250" r="16" fill="#e3933d" stroke="none"/><path d="M200 250L330 120" stroke-width="7"/><path d="M330 120l-4 34M330 120l-34 6" stroke-width="7"/><circle cx="340" cy="400" r="5" fill="#f3b96a" stroke="none"/><circle cx="60" cy="410" r="4" fill="#e3933d" stroke="none"/></svg>
+</div>
+</div>
+
+</section>
+
+<section class="slide" id="goals" dir="rtl" data-transition="push">
+<div class="split">
+<div class="col">
+<p class="kicker rise" style="--i:0">أهداف الورشة</p>
+<h2 class="rise" style="--i:1">أهداف الورشة التدريبية</h2>
+<div class="items">
+<div class="item rise" style="--i:2"><p><b>التعريف:</b> استعراض أنواع التقويم التربوي الأساسية.</p></div>
+<div class="item rise" style="--i:3"><p><b>التطبيق:</b> توضيح آليات تنفيذ كل أسلوب بفعالية.</p></div>
+<div class="item rise" style="--i:4"><p><b>العدالة:</b> بناء أدوات موضوعية تراعي الفروق الفردية.</p></div>
+</div>
+</div>
+<div class="frame glow" style="--i:2">
+<div class="tag">الأهداف</div>
+<svg width="470" height="588" viewBox="0 0 400 500" aria-label="أربع دوائر متداخلة تمثل المحاور الأربعة" fill="none" stroke="#f3b96a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="200" cy="155" r="85"/><circle cx="200" cy="345" r="85" stroke="#e3933d"/><circle cx="120" cy="250" r="85" stroke="#e3933d"/><circle cx="280" cy="250" r="85"/><circle cx="200" cy="250" r="14" fill="#e3933d" stroke="none"/></svg>
+</div>
+</div>
+</section>
+
+<section class="slide" id="axes" dir="rtl" data-transition="fade">
+<p class="kicker rise" style="--i:0">نظرة عامة</p>
+<h2 class="rise" style="--i:1">المحاور الرئيسية الأربعة</h2>
+<div class="cards">
+<div class="card rise" style="--i:2"><h3>التقويم التشخيصي</h3><p>يحدد مستوى الاستعداد قبل البدء.</p></div>
+<div class="card rise" style="--i:3"><h3>التقويم التكويني</h3><p>متابعة التقدم وتقديم تغذية راجعة.</p></div>
+<div class="card rise" style="--i:4"><h3>التقويم الختامي</h3><p>قياس تحقق المخرجات في النهاية.</p></div>
+<div class="card rise" style="--i:5"><h3>التقويم الأدائي</h3><p>يوظف المهارات في مواقف واقعية.</p></div>
+</div>
+</section>
+
+<section class="slide" id="divider" dir="rtl" data-transition="push">
+<div class="center">
+<p class="kicker rise" style="--i:0">القسم الأول</p>
+<h2 class="glow" style="--i:1">تحليل أساليب التقويم وأدواتها</h2>
+<div class="rule rise" style="--i:3"></div>
+</div>
+</section>
+
+<section class="slide" id="diag" dir="rtl" data-transition="fade">
+<div class="split">
+<div class="col">
+<p class="kicker rise" style="--i:0">المحور ١</p>
+<h2 class="rise" style="--i:1">التقويم التشخيصي</h2>
+<div class="items">
+<div class="item rise" style="--i:2"><p><b>الهدف الأساسي:</b> تحديد المعارف السابقة والفجوات المعرفية قبل بدء التعلّم.</p></div>
+<div class="item rise" style="--i:3"><p><b>أبرز الأدوات:</b> الاختبارات القبلية، الخرائط المفاهيمية، واستبيانات تحديد الاحتياج.</p></div>
+<div class="item rise" style="--i:4"><p><b>الأثر التعليمي:</b> ضبط نقطة البداية وتكييف الأنشطة حسب مستوى المجموعة.</p></div>
+</div>
+</div>
+<div class="frame glow" style="--i:2">
+<div class="tag">١</div>
+<svg width="470" height="588" viewBox="0 0 400 500" aria-label="عدسة مكبرة فوق أعمدة بيانية" fill="none" stroke="#f3b96a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="175" cy="225" r="105"/><path d="M252 302L335 385" stroke-width="16" stroke="#e3933d"/><path d="M120 270v-35M155 270v-65M190 270v-50M225 270v-80" stroke="#e3933d" stroke-width="14"/><path d="M100 275h150" stroke-width="4"/></svg>
+</div>
+</div>
+<div class="thumbs"><div class="thumb on"><x-icon name="Search"></x-icon></div><div class="thumb"><x-icon name="Activity"></x-icon></div><div class="thumb"><x-icon name="CheckCircle"></x-icon></div><div class="thumb"><x-icon name="Star"></x-icon></div></div>
+</section>
+
+<section class="slide" id="form" dir="rtl" data-transition="push">
+<div class="split">
+<div class="col">
+<p class="kicker rise" style="--i:0">المحور ٢</p>
+<h2 class="rise" style="--i:1">التقويم التكويني (البنائي)</h2>
+<div class="items">
+<div class="item rise" style="--i:2"><p><b>الهدف المستمر:</b> تغذية راجعة فورية لتصحيح المسار.</p></div>
+<div class="item rise" style="--i:3"><p><b>الأدوات العملية:</b> بطاقات الخروج والأسئلة الصفية السريعة.</p></div>
+<div class="item rise" style="--i:4"><p><b>الأثر المباشر:</b> جمع بيانات لحظية تصحح المسار فورًا.</p></div>
+</div>
+</div>
+<div class="frame glow" style="--i:2">
+<div class="tag">٢</div>
+<svg width="470" height="588" viewBox="0 0 400 500" aria-label="سهمان دائريان وعلامة صح تمثل التغذية الراجعة" fill="none" stroke="#f3b96a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M110 215a100 100 0 0 1 175-45"/><path d="M285 170l8-40M285 170l-38-10"/><path d="M290 285a100 100 0 0 1-175 45" stroke="#e3933d"/><path d="M115 330l-8 40M115 330l38 10" stroke="#e3933d"/><path d="M165 250l28 28 52-58" stroke-width="10"/></svg>
+</div>
+</div>
+<div class="thumbs"><div class="thumb"><x-icon name="Search"></x-icon></div><div class="thumb on"><x-icon name="Activity"></x-icon></div><div class="thumb"><x-icon name="CheckCircle"></x-icon></div><div class="thumb"><x-icon name="Star"></x-icon></div></div>
+</section>
+
+<section class="slide" id="summ" dir="rtl" data-transition="fade">
+<div class="split">
+<div class="col">
+<p class="kicker rise" style="--i:0">المحور ٣</p>
+<h2 class="rise" style="--i:1">التقويم الختامي</h2>
+<div class="items">
+<div class="item rise" style="--i:2"><p><b>الهدف:</b> قياس تحقق الأهداف في نهاية البرنامج.</p></div>
+<div class="item rise" style="--i:3"><p><b>الأدوات:</b> الاختبارات الشاملة والمشاريع النهائية.</p></div>
+<div class="item rise" style="--i:4"><p><b>الأثر:</b> يوثّق مستوى الإتقان العام.</p></div>
+</div>
+</div>
+<div class="frame glow" style="--i:2">
+<div class="tag">٣</div>
+<svg width="470" height="588" viewBox="0 0 400 500" aria-label="لوح قائمة تحقق بثلاث علامات صح" fill="none" stroke="#f3b96a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="105" y="90" width="190" height="290" rx="18"/><rect x="155" y="72" width="90" height="34" rx="10" fill="#0f4a43"/><path d="M135 160l14 14 24-28" stroke="#e3933d" stroke-width="8"/><path d="M190 160h80"/><path d="M135 225l14 14 24-28" stroke="#e3933d" stroke-width="8"/><path d="M190 225h80"/><path d="M135 290l14 14 24-28" stroke="#e3933d" stroke-width="8"/><path d="M190 290h80"/></svg>
+</div>
+</div>
+<div class="thumbs"><div class="thumb"><x-icon name="Search"></x-icon></div><div class="thumb"><x-icon name="Activity"></x-icon></div><div class="thumb on"><x-icon name="CheckCircle"></x-icon></div><div class="thumb"><x-icon name="Star"></x-icon></div></div>
+</section>
+
+<section class="slide" id="perf" dir="rtl" data-transition="push">
+<div class="split">
+<div class="col">
+<p class="kicker rise" style="--i:0">المحور ٤</p>
+<h2 class="rise" style="--i:1">التقويم البديل والأدائي</h2>
+<div class="items">
+<div class="item rise" style="--i:2"><p><b>الهدف:</b> توظيف المعرفة في سيناريوهات واقعية.</p></div>
+<div class="item rise" style="--i:3"><p><b>الأدوات:</b> ملفات الإنجاز، ودراسات الحالة، والمشاريع.</p></div>
+<div class="item rise" style="--i:4"><p><b>الأثر:</b> قياس مهارات التفكير العليا وحل المشكلات.</p></div>
+</div>
+</div>
+<div class="frame glow" style="--i:2">
+<div class="tag">٤</div>
+<svg width="470" height="588" viewBox="0 0 400 500" aria-label="ملف إنجاز بداخله نجمة" fill="none" stroke="#f3b96a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M85 180h90l22 28h120a14 14 0 0 1 14 14v135a14 14 0 0 1-14 14H85a14 14 0 0 1-14-14V194a14 14 0 0 1 14-14z"/><path d="M200 245l15 31 34 5-25 24 6 34-30-16-30 16 6-34-25-24 34-5z" stroke="#e3933d"/></svg>
+</div>
+</div>
+<div class="thumbs"><div class="thumb"><x-icon name="Search"></x-icon></div><div class="thumb"><x-icon name="Activity"></x-icon></div><div class="thumb"><x-icon name="CheckCircle"></x-icon></div><div class="thumb on"><x-icon name="Star"></x-icon></div></div>
+</section>
+
+<section class="slide" id="compare" dir="rtl" data-transition="fade">
+<p class="kicker rise" style="--i:0">في لمحة</p>
+<h2 class="rise" style="--i:1">مقارنة سريعة بين أساليب التقويم</h2>
+<table class="tbl rise" style="--i:2">
+<tr style="background:#1c5a52"><th style="width:16%;text-align:right;padding:24px 28px">نوع التقويم</th><th style="width:20%;text-align:right">توقيت التطبيق</th><th style="width:34%;text-align:right">الغرض الأساسي</th><th style="width:30%;text-align:right">أمثلة على الأدوات</th></tr>
+<tr style="background:#0c3a36"><td style="text-align:right;color:#ffffff">تشخيصي</td><td style="text-align:right">قبل البدء</td><td style="text-align:right">كشف المعرفة السابقة والفجوات</td><td style="text-align:right">اختبار قبلي، خريطة مفاهيمية</td></tr>
+<tr style="background:#0f4540"><td style="text-align:right;color:#ffffff">تكويني</td><td style="text-align:right">أثناء التنفيذ</td><td style="text-align:right">تحسين الأداء وتقديم تغذية راجعة</td><td style="text-align:right">أسئلة صفية، بطاقات خروج</td></tr>
+<tr style="background:#0c3a36"><td style="text-align:right;color:#ffffff">ختامي</td><td style="text-align:right">في النهاية</td><td style="text-align:right">قياس التحصيل النهائي وتحقق الأهداف</td><td style="text-align:right">اختبار نهائي، مشروع ختامي</td></tr>
+<tr style="background:#0f4540"><td style="text-align:right;color:#ffffff">أدائي</td><td style="text-align:right">أثناء أو بعد المهام</td><td style="text-align:right">قياس التطبيق العملي للمهارات</td><td style="text-align:right">ملف إنجاز، دراسة حالة</td></tr>
+</table>
+</section>
+
+<section class="slide" id="apply" dir="rtl" data-transition="push">
+<p class="kicker rise" style="--i:0">من النظرية إلى التطبيق</p>
+<h2 class="rise" style="--i:1">الأنشطة التطبيقية والمخرجات</h2>
+<div class="cards">
+<div class="card3 rise" style="--i:2"><h3>تصميم أدوات تقويم</h3><p>صياغة أسئلة وإعداد مواد لما قبل التعلم وأثناءه وبعده.</p></div>
+<div class="card3 rise" style="--i:3"><h3>بناء معايير التقييم</h3><p>إعداد سلّم تقدير واضح وآلية تصحيح موحّدة.</p></div>
+<div class="card3 rise" style="--i:4"><h3>تبادل التغذية الراجعة</h3><p>مراجعة الأقران في المجموعات للتحقق من التعلم.</p></div>
+</div>
+</section>
+
+<section class="slide" id="recs" dir="rtl" data-transition="fade">
+<p class="kicker rise" style="--i:0">خلاصة عملية</p>
+<h2 class="rise" style="--i:1">أبرز التوصيات التنفيذية</h2>
+<div class="cards">
+<div class="card rise" style="--i:2"><h3>الموازنة بين الأساليب</h3><p>الدمج بين التكويني والختامي يراعي الفروق الفردية.</p></div>
+<div class="card rise" style="--i:3"><h3>الربط بالأهداف</h3><p>كل سؤال يخدم هدفًا تعليميًا محددًا.</p></div>
+<div class="card rise" style="--i:4"><h3>التغذية البنّاءة</h3><p>تقديم خطوات عملية للتحسين المستمر.</p></div>
+<div class="card rise" style="--i:5"><h3>مراعاة الفروق</h3><p>تنويع صيغ التقويم بما يلائم كل طالب.</p></div>
+</div>
+</section>
+
+<section class="slide" id="quote" dir="rtl" data-transition="push">
+<div class="center">
+<p class="mark glow" style="--i:0">”</p>
+<p class="q rise" style="--i:1">التقويم الفعّال ليس مرحلة منفصلة في نهاية الطريق، بل عملية مستمرة تدعم التعلّم وتطوّر الأداء.</p>
+<p class="kicker rise" style="--i:3;margin-top:48px">خلاصة ورشة أساليب التقويم المختلفة</p>
+</div>
+</section>
+
+<section class="slide" id="close" dir="rtl" data-transition="fade">
+<div class="center">
+<p class="kicker rise" style="--i:0">ختام الورشة</p>
+<h1 class="glow" style="--i:1">شكرًا لحضوركم وتفاعلكم</h1>
+<p class="sub rise" style="--i:3">نرحب بأسئلتكم ومقترحاتكم لتطوير ممارسات التقويم</p>
+<div class="rule rise" style="--i:4"></div>
+<p class="meta rise" style="--i:5">إعداد وتقديم الورشة · <b>ماجدة الناصري</b></p>
+</div>
+</section>
+
+</div>
+<div id="ui"><button id="nx" aria-label="التالي">‹ التالي</button><button id="pv" aria-label="السابق">السابق ›</button><button id="fs" aria-label="ملء الشاشة">⛶</button></div>
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll('.slide')),i=0,st=document.getElementById('stage'),bar=document.getElementById('bar');
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='translate('+(innerWidth-1920*k)/2+'px,'+(innerHeight-1080*k)/2+'px) scale('+k+')';}
+function show(n){if(n<0||n>=S.length)return;S[i].classList.remove('on');i=n;var s=S[i];s.querySelectorAll('.rise,.glow').forEach(function(e){e.style.animation='none';void e.offsetWidth;e.style.animation='';});s.classList.add('on');bar.style.width=((i+1)/S.length*100)+'%';try{location.hash=i+1}catch(e){}}
+function next(){show(i+1)}function prev(){show(i-1)}
+addEventListener('resize',fit);fit();
+addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowLeft'||k==='PageDown'||k===' '||k==='Enter')next();else if(k==='ArrowRight'||k==='PageUp'||k==='Backspace')prev();else if(k==='Home')show(0);else if(k==='End')show(S.length-1);else if(k==='f'||k==='F')fs()});
+function fs(){var d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen();else if(document.exitFullscreen)document.exitFullscreen()}
+document.getElementById('nx').onclick=next;document.getElementById('pv').onclick=prev;document.getElementById('fs').onclick=fs;
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){dx<0?next():prev()}},{passive:true});
+var h=parseInt((location.hash||'').slice(1),10);show(h>0&&h<=S.length?h-1:0);
+})();
+</script></body></html>
