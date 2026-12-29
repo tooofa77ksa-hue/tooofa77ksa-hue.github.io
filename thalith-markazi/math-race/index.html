@@ -2641,7 +2641,7 @@ function answer(i, btn){
     SFX.ok(); toast('نيترو <span class="sgn" dir="ltr">−' + meters(STEP) + '</span> م', true); E.nitro(); vign(2.4);
     fb.className = 'fb good';
     fb.innerHTML = '<div class="head"><span class="ic">' + IC_OK + '</span>' + (R.att === 0 ? 'ما شاء الله عليكِ! صح 🌟' : 'ما شاء الله عليكِ! راجعتِ فوصلتِ 🌟') + '</div>' + (q.praise?'<div class="mashallah">🌟 <b>ما شاء الله عليكِ!</b> '+(R.att===0?'جاوبتِ صح ':'راجعتِ فوصلتِ للصح ')+q.praise+' والتوفيق من الله 🤍</div>':(function(){var _t=function(s){return String(s||'').replace(/<[^>]+>/g,'').trim()};var r=_t(q.req),k=_t(q.kw);return '<div class="mashallah">🌟 <b>ما شاء الله عليكِ!</b> ' + (R.att===0?'جاوبتِ صح':'راجعتِ فوصلتِ للجواب الصح') + (r?' لأنكِ فهمتِ المطلوب: «'+r+'»':'') + (k?'، وانتبهتِ إلى: «'+k+'»':'') + '، وحلّيتِ مثل الشرح تحت. والتوفيق من الله 🤍</div>';})()) +
-      (q.type === 'self' ? '' : '<div><span class="lb" style="font-weight:700;font-size:15px;color:var(--green-ink)">الجواب: </span><span class="ansbox">' + q.ans + '</span></div>' + blk('b-how', 'الشرح', q.how) + (q.sol || '') + blk('b-book', '📖 من الكتاب', q.book)) +
+      (q.type === 'self' ? (blk('b-how', 'الشرح', q.how) + blk('b-book', '📖 من الكتاب', q.book)) : '<div><span class="lb" style="font-weight:700;font-size:15px;color:var(--green-ink)">الجواب: </span><span class="ansbox">' + q.ans + '</span></div>' + blk('b-how', 'الشرح', q.how) + (q.sol || '') + blk('b-book', '📖 من الكتاب', q.book)) +
       blk('b-src', '📝 مصدر السؤال', esc(q.src)) + '<div class="enc">' + enc() + '</div>';
     nextReady();
   } else {
