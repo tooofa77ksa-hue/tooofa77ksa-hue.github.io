@@ -519,6 +519,11 @@ table.vt{margin:0 auto;border-collapse:collapse;direction:ltr;font-size:22px;let
 .blk.b-src{background:#f6f1fb;border-color:#d4c3e6;font-size:14.5px}
 </style>
 <style id="ex1448css">
+/* 🔔 أمر ٣١ ديسمبر: التقييم صغير في زاوية فوق، لا يغطي السؤال ولا يتكدس، ويختفي خلال ثانيتين */
+.toast{top:max(8px,env(safe-area-inset-top))!important;left:8px!important;right:auto!important;transform:none!important;font-size:14px!important;zoom:1!important;padding:3px 10px!important;box-shadow:0 2px 6px rgba(0,0,0,.2)!important;max-width:60vw;white-space:normal!important}
+.toast.show{animation:toast1448 1.9s ease forwards!important}
+@keyframes toast1448{0%{opacity:0}12%{opacity:1}80%{opacity:1}100%{opacity:0}}
+.mashallah{background:none!important;border:0!important;padding:0 2px!important;margin:2px 0!important;font-size:13px!important;line-height:1.6!important}
 .mfig .pic{max-width:100%;height:auto;margin:0 auto}.mfig .mini{border-collapse:collapse;margin:0 auto}.mfig .mini td,.mfig .mini th{border:1.5px solid #000;padding:2px 10px;text-align:center}
 .mfig .vop{border-collapse:collapse;margin:0 auto;direction:ltr}.mfig .vop td{padding:0 6px;font-weight:700;font-size:18px}.mfig .vop tr.res td{border-top:2px solid #000}
 .mfig .box,.box{display:inline-block;width:1em;height:1em;border:1.6px solid currentColor;vertical-align:-.15em;margin:0 .15em}
